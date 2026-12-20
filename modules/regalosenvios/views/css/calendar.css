@@ -1,0 +1,67 @@
+.regalos-calendar {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #d5d5d5;
+}
+
+.regalos-calendar-months {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.regalos-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.regalos-calendar-weekday {
+  font-weight: 600;
+}
+
+.regalos-calendar-option,
+.regalos-calendar-unavailable {
+  min-height: 2rem;
+  margin: 0;
+}
+
+.regalos-calendar-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.regalos-calendar-option input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.regalos-calendar-option span,
+.regalos-calendar-unavailable {
+  display: grid;
+  min-height: 2rem;
+  place-items: center;
+  border: 1px solid #b1b1b1;
+  border-radius: 0.25rem;
+}
+
+.regalos-calendar-option input:checked + span {
+  background: #222;
+  color: #fff;
+  border-color: #222;
+}
+
+.regalos-calendar-option input:focus-visible + span {
+  outline: 2px solid #222;
+  outline-offset: 2px;
+}
+
+.regalos-calendar-unavailable {
+  background: #eee;
+  border-color: transparent;
+  color: #777;
+}

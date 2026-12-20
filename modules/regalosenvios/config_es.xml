@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+    <name>regalosenvios</name>
+    <displayName><![CDATA[Calendario de entrega de regalos]]></displayName>
+    <version><![CDATA[0.2.1]]></version>
+    <description><![CDATA[Permite elegir y validar una fecha de entrega programada.]]></description>
+    <author><![CDATA[Proyecto Regalos]]></author>
+    <tab><![CDATA[shipping_logistics]]></tab>
+    <is_configurable>0</is_configurable>
+    <need_instance>1</need_instance>
+</module>

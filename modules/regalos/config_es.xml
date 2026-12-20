@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+    <name>regalos</name>
+    <displayName><![CDATA[Personalizaci&oacute;n de regalos]]></displayName>
+    <version><![CDATA[0.2.5]]></version>
+    <description><![CDATA[Reglas de personalizaci&oacute;n de las cajas de regalo.]]></description>
+    <author><![CDATA[Proyecto Regalos]]></author>
+    <tab><![CDATA[pricing_promotion]]></tab>
+    <is_configurable>0</is_configurable>
+    <need_instance>1</need_instance>
+</module>
