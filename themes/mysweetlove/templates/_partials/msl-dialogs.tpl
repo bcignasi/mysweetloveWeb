@@ -17,8 +17,8 @@
   <div data-view="how" hidden>
     <ol>
       <li>Elige una caja de golosinas, chocolates o una mezcla.</li>
-      <li>Abre su ficha, escribe tu dedicatoria y añade una foto si quieres. Guarda la personalización.</li>
-      <li>Añade la caja al carrito, revisa el pedido y elige los detalles de entrega.</li>
+      <li>Añade tu caja al carrito. Allí puedes escribir tu dedicatoria y añadir una foto.</li>
+      <li>Elige la entrega y revisa tu regalo antes del pago.</li>
     </ol>
     <a class="msl-panel-cta" href="{$urls.pages.index}#top-ventas">Ver las cajas</a>
   </div>

@@ -1,4 +1,22 @@
-# My Sweet Love 3.0 en PrestaShop
+# My Sweet Love 5.0 en PrestaShop
+
+La portada, las fichas y el carrito se ejecutan en el tema hijo `mysweetlove` de Hummingbird. El servidor de pruebas utiliza PrestaShop 9.1.3. La publicación requiere actualizar a la vez el tema y los módulos `regalos` y `regalosenvios`, y limpiar la caché de producción de PrestaShop como usuario web.
+
+## Recorrido actual
+
+1. En la portada, el código postal consulta las fechas de `regalosenvios`. La elección se conserva en la pestaña hasta llegar al carrito. Las tres referencias de prueba y sus precios proceden del catálogo. La cuarta tarjeta propone añadir una foto a la primera caja.
+2. En la ficha se añade la caja sin escribir todavía el mensaje. El controlador `regalos/caja` crea una personalización de PrestaShop por cada alta. Las unidades de una misma línea comparten tarjeta. Para escribir mensajes distintos hay que añadir las cajas por separado.
+3. En el carrito se guardan la firma, la dedicatoria y la foto opcional en la personalización nativa. Se cobra el suplemento por unidad al adjuntar la foto. El servidor comprueba la pertenencia al carrito y exige los textos antes de pasar al pedido.
+4. La dirección del destinatario, los teléfonos y la franja se conservan temporalmente en `sessionStorage` por carrito para proponerlos en el proceso de compra de la misma pestaña. Una dirección existente se revisa en PrestaShop. El transportista programado confirma la fecha. La franja es una preferencia que se añade a las observaciones junto al teléfono del remitente. El importe del carrito es orientativo hasta confirmar el envío.
+5. PrestaShop conserva el registro como invitado, el transporte y el pago. Los mensajes de la portada y las condiciones logísticas son de prueba.
+
+## Comprobación antes de publicar
+
+Prueba una caja sin firma y comprueba que no se puede finalizar. Añade dos cajas iguales por separado, escribe mensajes distintos y sube una foto a una sola. Guarda, recarga y comprueba ambos mensajes y el suplemento. Quita la imagen y comprueba el subtotal. Revisa una dirección de entrega nueva y la fecha elegida en el paso de transporte. En pruebas, detente antes de pagar.
+
+---
+
+# Referencia histórica de la versión 3.0
 
 Primera entrega local del tema hijo `mysweetlove` sobre Hummingbird 2.0.0, en PrestaShop 9.1.3. Abre [la tienda local](http://127.0.0.1:8081/). El servidor de pruebas se gestiona por separado.
 

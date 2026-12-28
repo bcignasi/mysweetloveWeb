@@ -10,11 +10,11 @@
       </section>
       <nav aria-label="Explora">
         <h2>Explora</h2>
-        <a href="#top-ventas">Nuestras cajas</a>
-        <a href="#destino">¿Para quién es el regalo?</a>
+        <a href="{$urls.pages.index}#top-ventas">Nuestras cajas</a>
+        <a href="{$urls.pages.index}#destino">¿Para quién es el regalo?</a>
         <button type="button" aria-haspopup="dialog" data-msl-open="all">Personalizar mi caja</button>
         <button type="button" aria-haspopup="dialog" data-msl-open="how">¿Cómo comprar?</button>
-        <a href="#opiniones">Mensajes de clientes</a>
+        <a href="{$urls.pages.index}#opiniones">Mensajes de clientes</a>
       </nav>
       <section class="msl-news" aria-describedby="msl-news-note">
         <h2>Suscríbete para más</h2>

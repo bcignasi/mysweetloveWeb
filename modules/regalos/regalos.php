@@ -8,6 +8,8 @@ if (!defined('_PS_VERSION_')) {
 
 require_once __DIR__ . '/src/StripeCallbacks.php';
 
+require_once __DIR__ . '/src/GiftCart.php';
+
 class Regalos extends Module
 {
     public const PHOTO_SURCHARGE = 3.50;
@@ -36,6 +38,21 @@ class Regalos extends Module
     public function hookActionFrontControllerInitAfter($params): void
     {
         $controller = $params['controller'];
+        if ($controller instanceof ProductController) {
+            $this->context->smarty->assign('msl_product_photo', self::PHOTO_SURCHARGE);
+        }
+        if ($controller instanceof CartController && !Tools::isSubmit('ajax')) {
+            $cart = $this->context->cart;
+            $rows = $cart->id ? RegalosCart::rows($cart) : [];
+            $carrier = Carrier::getCarrierByReference((int) Configuration::get('REGALOS_CARRIER_SCHEDULED_REFERENCE'));
+            $fee = $rows && $carrier && $carrier->active ? $cart->getPackageShippingCost((int) $carrier->id, true) : false;
+            $this->context->smarty->assign([
+                'msl_rows' => $rows, 'msl_cart_id' => (int) $cart->id,
+                'msl_photo_fee' => self::PHOTO_SURCHARGE,
+                'msl_photo_max' => (int) Configuration::get('PS_PRODUCT_PICTURE_MAX_SIZE'),
+                'msl_delivery_fee' => $fee === false ? '' : (string) $fee,
+            ]);
+        }
         // La cuarta tarjeta muestra la misma caja con la opción de foto del carrito.
         if ($controller instanceof IndexController) {
             $this->context->smarty->assign([
@@ -59,6 +76,7 @@ class Regalos extends Module
         }
 
         if ($controller instanceof OrderController && !Tools::isSubmit('submitReorder')) {
+            $this->context->smarty->assign('msl_checkout_cart', (int) $this->context->cart->id);
             $this->validateCheckout($controller);
             return;
         }
@@ -84,7 +102,7 @@ class Regalos extends Module
 
             $product = new Product($productId);
             if ($this->isGiftProduct($product)) {
-                $this->getPhotoField($this->context->cart, $product, $customizationId, $combinationId);
+                $this->getPhotoField($this->context->cart, $product, $customizationId, $combinationId, true);
             }
         } catch (ModuleErrorException $exception) {
             // CartController devolverá el error en su respuesta habitual y no tocará el carrito.
@@ -102,7 +120,7 @@ class Regalos extends Module
 
         try {
             $photoField = $this->getPhotoField(
-                $params['cart'], $params['product'], (int) $params['id_customization'], (int) $params['id_product_attribute']
+                $params['cart'], $params['product'], (int) $params['id_customization'], (int) $params['id_product_attribute'], true
             );
             if ($photoField === null) {
                 return;
@@ -127,7 +145,7 @@ class Regalos extends Module
         }
     }
 
-    private function isGiftProduct(Product $product): bool
+    public static function isGiftProduct(Product $product): bool
     {
         return in_array($product->reference, self::GIFT_REFERENCES, true);
     }
@@ -147,7 +165,7 @@ class Regalos extends Module
     }
 
     /** Devuelve el identificador de la fotografía válida, o null si se eligió un regalo sin foto. */
-    private function getPhotoField(Cart $cart, Product $product, int $customizationId, int $combinationId): ?int
+    private function getPhotoField(Cart $cart, Product $product, int $customizationId, int $combinationId, bool $draft = false): ?int
     {
         $this->getOwnedCustomization($cart, (int) $product->id, $customizationId, $combinationId);
 
@@ -172,8 +190,8 @@ class Regalos extends Module
             $type = (int) $field['type'];
             $value = $savedValues[$type][$fieldId] ?? '';
 
-            if ($field['required'] && trim($value) === '') {
-                throw new ModuleErrorException('Completa el remitente y la dedicatoria antes de añadir el regalo.');
+            if (!$draft && $field['required'] && trim($value) === '') {
+                throw new ModuleErrorException('Completa tu firma y la dedicatoria en el carrito.');
             }
 
             if ($type === Product::CUSTOMIZE_FILE && $value !== '') {
@@ -216,7 +234,7 @@ class Regalos extends Module
         try {
             $this->assertValidGiftCart($cart);
         } catch (Exception $exception) {
-            $controller->errors[] = 'Hay un regalo sin una personalización válida. Retíralo del carrito y personalízalo de nuevo.';
+            $controller->errors[] = 'Revisa la dedicatoria, la firma y la foto de cada caja en tu carrito.';
             $controller->redirectWithNotifications($this->context->link->getPageLink('cart', true, null, ['action' => 'show']));
         }
     }
