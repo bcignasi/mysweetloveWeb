@@ -1,0 +1,26 @@
+services:
+  prestashop:
+    environment:
+      PS_TRUSTED_PROXIES: REMOTE_ADDR
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      STAGING_DOMAIN: ${STAGING_DOMAIN:?Configura STAGING_DOMAIN en .env.staging}
+    volumes:
+      - ./Caddyfile.staging:/etc/caddy/Caddyfile:ro
+      - ./staging-auth.caddy:/etc/caddy/staging-auth.caddy:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - prestashop
+
+volumes:
+  caddy_data:
+    name: regalos-staging_caddy_data
+  caddy_config:
+    name: regalos-staging_caddy_config

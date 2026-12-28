@@ -1,0 +1,51 @@
+/* Pie propio de la página de inicio */
+#footer.msl-foot {margin:0; background:#f5f2ec; color:#231b15; font:400 16px/1.55 MslCopy,sans-serif}
+.msl-foot-inner {margin:auto; padding:24px 50px 32px}
+.msl-foot-logo {display:flex; align-items:center; gap:22px}
+.msl-foot-logo::after {content:""; flex:1; height:1px; background:#ef989b}
+.msl-foot-logo img {display:block; width:228px; height:auto}
+.msl-foot-grid {
+  display:grid; grid-template-columns:calc(25% - 24px) calc(20% - 26px) calc(40% - 20px); justify-content:space-between;
+  margin:44px 0 64px; padding-top:0;
+}
+.msl-foot h2 {margin:0 0 16px; font:700 16px/1.25 MslCopy,sans-serif; text-transform:uppercase; color:inherit}
+.msl-foot-grid > section:first-child {padding-top:10px}
+.msl-foot-grid > section:first-child h2 {font-size:19px; margin-bottom:26px}
+.msl-foot p {margin:0; line-height:1.55; color:inherit}
+.msl-foot nav {display:flex; flex-direction:column; align-items:flex-start; padding-top:6px; gap:16px}
+.msl-foot nav h2 {margin-bottom:-2px}
+.msl-foot nav :is(a,button) {
+  display:block; padding:4px 0; border:0; background:none; color:inherit; font:inherit;
+  text-decoration:none; text-align:left;
+}
+.msl-foot nav :is(a,button):hover {text-decoration:underline}
+.msl-foot :focus-visible {outline:2px solid #b91732; outline-offset:3px}
+.msl-news {border:1px solid #ec9b9c; border-radius:20px; margin:0 -17px; padding:0 16px 16px; background:#ffffff19}
+.msl-news > * {max-width:440px}
+.msl-news > div {display:flex; align-items:center; gap:12px; margin-top:16px}
+.msl-news input {height:47px; flex:1; width:0; min-width:0; padding:0 14px; background:#f4e9e3; border:1px solid #ec9b9c; border-radius:10px; font:inherit}
+.msl-news input::placeholder {color:#524641; opacity:1}
+.msl-news button {border:0; padding:0 10px 0 0; background:none; text-transform:uppercase; font:400 12px/1.5 MslCopy,sans-serif; color:inherit}
+.msl-news small {display:block; margin-top:8px; font-size:12px}
+.msl-foot-base {display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px}
+@media (min-width:750px) and (max-width:989px) {
+  .msl-foot-inner {padding:19px 30px}
+  .msl-foot-grid {grid-template-columns:1fr 1fr; gap:14px 22px; margin:34px 0 42px}
+  .msl-news {grid-column:1/-1; margin:0 -16px; padding-top:0}
+}
+@media (max-width:749.98px) {
+  .msl-foot-inner {padding:14px 16px}
+  .msl-foot-logo {gap:14px}
+  .msl-foot-logo img {width:min(58vw,200px)}
+  .msl-foot-grid {display:flex; flex-direction:column; gap:44px; margin:37px 0 40px}
+  .msl-foot-grid > section:first-child,.msl-foot nav {padding-top:0}
+  .msl-foot-grid > section:first-child h2 {margin-bottom:16px}
+  .msl-foot nav {gap:13px; font-size:14px; line-height:1.55}
+  .msl-foot nav h2 {margin-bottom:-10px}
+  .msl-foot nav {margin-bottom:-10px}
+  .msl-news {margin:0; padding:16px; border-radius:16px}
+  .msl-news h2 {margin-bottom:8px}
+  .msl-news button {padding-right:6px}
+  .msl-foot-base {flex-direction:column; align-items:stretch; gap:18px}
+  .msl-foot-base span:last-child {text-align:center}
+}

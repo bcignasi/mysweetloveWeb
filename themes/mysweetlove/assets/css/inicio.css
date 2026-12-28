@@ -1,0 +1,254 @@
+/* Secciones de la portada 3.0 */
+#index #center-column:has(.msl-home) {padding-bottom:0}
+.msl-home, .msl-feedback {
+  --msl-offset:155px;
+  --gutter:clamp(16px,4.4vw,28px);
+  color:var(--msl-ink); font:400 16px/normal MslCopy,sans-serif; width:100%;
+}
+.msl-home {max-width:1280px; margin:auto}
+.msl-feedback {background:#fcfaf8}
+:is(.msl-home,.msl-feedback) h2, .msl-story h3 {
+  font:700 28px/1.15 MslDisplay,sans-serif; color:inherit; margin:0; letter-spacing:-.5px;
+}
+:is(.msl-home,.msl-feedback) button {font:inherit; color:inherit; background:none; padding:0; border:0}
+.msl-home a {color:inherit; text-decoration:none}
+.msl-home :focus-visible {outline:2px solid #b91732; outline-offset:3px}
+#top-ventas {padding:14px 0 10px; max-width:780px; margin-inline:auto; scroll-margin-top:var(--msl-offset)}
+#todas-las-cajitas {padding:20px 0 38px; scroll-margin-top:var(--msl-offset)}
+#todas-las-cajitas:focus,#top-ventas:focus {outline:0}
+.msl-sales-head {display:flex; align-items:center; justify-content:space-between; padding:0 24px 12px}
+.msl-sales-head h2 {font-size:25px; letter-spacing:-.3px}
+.msl-sales-head a {font-size:14px; font-weight:600; color:#c9232d}
+.msl-sales-head a:hover {text-decoration:underline}
+.msl-products {
+  list-style:none; margin:0; padding:0 24px 8px; display:flex; gap:18px; overflow-x:auto;
+  scroll-snap-type:x mandatory; scrollbar-width:none; scroll-padding-inline:24px;
+}
+.msl-product {flex:0 0 calc((100% - 54px)/4); min-width:0; scroll-snap-align:start}
+.msl-product a {display:flex; flex-direction:column; height:100%}
+.msl-product a:focus-visible {outline-offset:-2px; border-radius:10px}
+.msl-box {display:block; position:relative; overflow:hidden; width:100%; aspect-ratio:1.25; border-radius:4px; object-fit:contain}
+span.msl-box::before {
+  content:""; position:absolute; inset:0; margin:auto; height:100%; aspect-ratio:1;
+  background:url("../img/cajas.webp") var(--box-pos,left) center / 300% 100% no-repeat;
+}
+.msl-box--chocolate {--box-pos:center}
+.msl-box--mix {--box-pos:right}
+.msl-box--photo::after {
+  content:""; position:absolute; bottom:6%; right:12%; width:31%; aspect-ratio:438/540;
+  background:url("../img/msl-foto.webp") center / cover; transform:rotate(9deg); box-shadow:0 2px 6px #33141125;
+}
+.msl-box-title {margin:8px 0 4px; font-size:15px; line-height:1.16; font-weight:700}
+.msl-box-desc {color:#6f6962; font-size:13px; line-height:1.35; min-height:2.6em; margin:0 0 5px}
+.msl-box-price {font-size:15px; font-weight:700; margin:0 0 7px}
+.msl-box-cta {
+  display:grid; place-items:center; margin-top:auto; min-height:44px; font:600 14px/1.25 MslCopy,sans-serif;
+  border:1px solid currentColor; border-radius:10px;
+}
+.msl-product a:is(:hover,:focus-visible) .msl-box-cta {background:#231b15; color:white; border-color:#231b15}
+.msl-paginas:not([hidden]) {display:flex; gap:8px; justify-content:center; margin-top:3px}
+.msl-paginas button {display:grid; place-items:center; width:40px; height:40px; border-radius:50%; border:1px solid #c9b9b3}
+.msl-paginas button:disabled {opacity:.36; cursor:default}
+.msl-paginas svg {width:18px; height:18px}
+.msl-paginas button:first-child svg {transform:rotate(180deg)}
+
+.msl-destino, .msl-opiniones {
+  --msl-rojo: #c9232d;
+  color: #231b15;
+  text-align: center;
+  scroll-margin-top: var(--msl-offset);
+}
+.msl-destino h2, .msl-opiniones h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -.5px;
+  text-transform: none;
+  text-wrap: balance;
+}
+.msl-destino {
+  padding:30px 24px 21px;
+
+}
+.msl-personas {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  max-width: 1120px;
+  gap: 20px 2%;
+  margin:20px auto 0;
+}
+.msl-personas button, .msl-opiniones button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+.msl-personas button { gap: 10px; font-size: 16px; line-height:1; font-weight: 600; letter-spacing: -.25px; }
+.msl-personas span {
+  width: min(70%, 72px);
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+  transition: transform .18s ease;
+}
+.msl-personas [aria-pressed="true"] span { outline: 2px solid var(--msl-rojo); outline-offset: 3px; }
+.msl-personas [aria-pressed="true"] { color: var(--msl-rojo); }
+.msl-elegir:not([hidden]) { margin-top: 18px; }
+.msl-destino .msl-elegir a {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 10px 24px;
+  border-radius: 6px; background: var(--msl-rojo); color: white; font-weight: 700;
+}
+.msl-opiniones {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(40px, 5vw, 72px) 24px;
+}
+.msl-carrusel {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 16px;
+  margin: 30px auto 8px;
+}
+.msl-mensajes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 48px) / 3);
+  gap: 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.msl-mensajes::-webkit-scrollbar { display: none; }
+.msl-mensajes article {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 12px; padding: 0 8px; scroll-snap-align: start;
+}
+.msl-mensajes b { font-size: 17px; color: #b91b31; }
+.msl-mensajes p { margin: 0; color: #514840; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.msl-mensajes [data-estrellas] { color: #bd810a; margin-top: auto; font-size: 19px; line-height: 1.2; letter-spacing: 2px; }
+.msl-opiniones .msl-flecha { width: 44px; height: 44px; border: 1px solid #ded7d1; border-radius: 50%; }
+.msl-flecha[data-step="-1"] svg { transform: rotate(180deg); }
+.msl-puntos { display: flex; justify-content: center; }
+.msl-puntos button { width: 32px; height: 40px; }
+.msl-puntos button::before { content: ""; height: 8px; width: 8px; background: #d7d2cf; border-radius: 50%; }
+.msl-puntos [aria-pressed="true"]::before { background: var(--msl-rojo); }
+.msl-opiniones small { display: block; font-size: 13px; color: #6f6962; }
+.msl-destino :focus-visible, .msl-opiniones :focus-visible { outline: 2px solid var(--msl-rojo); outline-offset: 3px; }
+@media (hover: hover) {
+  .msl-personas button:hover span { transform: translateY(-3px); }
+  .msl-opiniones .msl-flecha:hover { border-color: var(--msl-rojo); color: var(--msl-rojo); }
+}
+@media (max-width: 989px) {
+  .msl-personas { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 580px; }
+  .msl-mensajes { grid-auto-columns: calc((100% - 24px) / 2); }
+}
+@media (max-width: 749px) {
+  .msl-destino { padding:23px var(--gutter) 15px; }
+  .msl-destino h2, .msl-opiniones h2 { font-size:clamp(23px,6.6vw,28px); }
+  .msl-personas { margin-top: 22px; gap: 18px 8px; }
+  .msl-personas span { max-width: 56px; }
+  .msl-personas button { font-size: clamp(12px, 3.5vw, 15px); gap: 7px; white-space: nowrap; }
+  .msl-opiniones { padding:14px 6px 30px; }
+  .msl-opiniones h2 { padding: 0 14px; }
+  .msl-carrusel { gap: 0; margin: 22px auto 6px; }
+  .msl-mensajes { grid-auto-columns: 100%; }
+  .msl-mensajes article { padding: 0; gap: 10px; }
+  .msl-mensajes p { font-size: 15px; }
+  .msl-opiniones .msl-flecha { border: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .msl-personas span { transition: none; }
+}
+
+/* Línea fina · círculos de destinatarios */
+.msl-destino[data-modelo] { container-type: inline-size; }
+.msl-destino[data-modelo] .msl-personas button { position: relative; }
+.msl-destino[data-modelo] .msl-personas span { display:grid; place-items:center; position:relative; }
+.msl-personas .retrato-lineal { display:none; }
+.msl-destino[data-modelo] .msl-personas [aria-pressed=true] span::after {
+  content: '✓'; position:absolute; bottom:-2px; right:-3px; border-radius:50%; font: bold 12px/18px Arial,sans-serif;
+  width:18px; height:18px; color:white; background:#bd1531; box-shadow:0 0 0 2px white;
+}
+.msl-destino[data-modelo=F] { background:#fff; }
+[data-modelo=F] .msl-personas { max-width:1000px; }
+[data-modelo=F] .msl-personas button span { width:min(76%,66px); background:#ffedf0; color:#b91732; }
+[data-modelo=F] .msl-personas button:nth-child(even) span { background:#ffefe0; }
+[data-modelo=F] .msl-personas button[aria-pressed=true] span { background:#bb1731; color:white; }
+[data-modelo=F] .msl-personas span svg { display:block; width:74%; height:74%; }
+@container (max-width:940px) {
+  .msl-destino[data-modelo] .msl-personas { grid-template-columns:repeat(4,minmax(0,1fr)); max-width:540px; }
+}
+@container (max-width:520px) {
+  .msl-destino[data-modelo] .msl-personas { gap:20px 6px; margin-top:24px; }
+  .msl-destino[data-modelo] .msl-personas button { font-size:clamp(12px,3.8cqw,14px); white-space:nowrap; }
+  .msl-destino[data-modelo] .msl-personas button span { max-width:54px; }
+}
+
+
+.msl-inspire {padding-bottom:min(1.5vw,22px)}
+.msl-inspire .msl-ideas {padding:4px 16px 0; text-align:center; text-wrap:balance}
+.msl-story {
+  margin-top:22px; min-height:315px; display:flex; align-items:end;
+  position:relative; isolation:isolate; overflow:hidden; background:#3a2a20; color:white;
+}
+.msl-story + .msl-story {margin-top:24px}
+.msl-story img, .msl-story::after {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1}
+.msl-story::after {content:""; background:linear-gradient(90deg,rgba(49,12,22,.59),transparent 74%)}
+.msl-cumple img {object-position:center 42%}
+.msl-cumple::after {background:linear-gradient(60deg,rgba(28,11,6,.82),transparent 76%)}
+.msl-story-copy {width:48%; margin:26px 36px}
+.msl-story-copy h3 {font-size:clamp(29px,3vw,36px); letter-spacing:-.4px; line-height:1.05; text-wrap:balance}
+.msl-story-copy p {color:inherit; margin:4px 0 12px; font-size:16px; line-height:1.35}
+.msl-story-copy button {padding:0 18px; min-height:44px; color:#231b15; background:#faf7f2; border-radius:6px; font:700 14px/normal MslCopy,sans-serif}
+.msl-story-copy button:hover {background:#fff}
+@media (max-width:749.98px) {
+  .msl-home,.msl-feedback {--msl-offset:96px}
+  #top-ventas {padding:8px var(--gutter) 6px}
+  #todas-las-cajitas {padding:8px var(--gutter) 24px}
+  #todas-las-cajitas .msl-sales-head {min-height:44px}
+  .msl-sales-head {align-items:center; padding:0; min-height:44px; border-bottom:1px solid #ecded9; margin-bottom:8px}
+  .msl-sales-head h2 {font-size:20px; letter-spacing:-.03em}
+  .msl-sales-head a {display:flex; align-items:center; gap:6px; min-height:44px}
+  .msl-products {margin:0 -1px; gap:12px; scroll-padding:1px; padding:0 1px 9px; overscroll-behavior-inline:contain}
+  .msl-product {flex-basis:calc((100% - 12px)/2)}
+  .msl-box {aspect-ratio:1.42; border-radius:12px; background:#fff3ee}
+  .msl-box--chocolate,.msl-box--photo {background:#fff1f3}
+  span.msl-box::before {width:65%; height:auto; mix-blend-mode:multiply}
+  .msl-box--photo::after {width:32%; right:11%}
+  .msl-box-title {font-size:clamp(16px,4.55vw,20px); margin:7px 0 3px; letter-spacing:-.035em}
+  .msl-box-title span:first-child {display:none}
+  .msl-box-title span:last-child {text-transform:capitalize}
+  .msl-box-price {margin-bottom:4px; line-height:1.2}
+  .msl-box-desc {order:1; line-height:1.3; margin-bottom:8px}
+  .msl-box-cta {order:2}
+  #destino .msl-personas {gap:15px 10px; margin-top:16px}
+  #destino .msl-personas button {gap:6px}
+  .msl-inspire {padding:0 var(--gutter) 28px}
+  .msl-inspire .msl-ideas {padding:0 0 16px}
+  .msl-inspire .msl-ideas,.msl-story-copy h3 {font-size:clamp(22px,6.1vw,26px)}
+  .msl-story {min-height:clamp(230px,63vw,270px); margin:0; border-radius:12px}
+  .msl-story + .msl-story {margin-top:16px}
+  .msl-recuerdo img {object-position:78% center}
+  .msl-story::after {background:linear-gradient(0deg,rgba(29,10,9,.79),transparent 90%)}
+  .msl-story-copy {width:92%; margin:0; padding:20px 14px 14px}
+  .msl-story-copy p {font-size:14px; margin-bottom:9px}
+  .msl-story-copy button {padding:0 14px; min-height:40px}
+}
+
+@media (min-width:750px) {
+  #top-ventas .msl-products {justify-content:center}
+  #top-ventas .msl-product {flex:1 1 0; max-width:310px}
+  #top-ventas .msl-box {aspect-ratio:1.52}
+  #todas-las-cajitas .msl-box--photo::after {width:27%; right:16%}
+}
+@media (min-width:750px) and (max-width:1000px) {
+  #top-ventas {max-width:88%}
+  .msl-products {padding-inline:0; gap:14px}
+  #todas-las-cajitas .msl-product {flex-basis:calc((100% - 42px)/4)}
+}

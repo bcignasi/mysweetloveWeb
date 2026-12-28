@@ -1,0 +1,9 @@
+{$STAGING_DOMAIN} {
+	header X-Robots-Tag "noindex, nofollow"
+	basic_auth {
+		import /etc/caddy/staging-auth.caddy
+	}
+	reverse_proxy prestashop:80 {
+		header_up -Authorization
+	}
+}

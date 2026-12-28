@@ -36,6 +36,15 @@ class Regalos extends Module
     public function hookActionFrontControllerInitAfter($params): void
     {
         $controller = $params['controller'];
+        // La cuarta tarjeta muestra la misma caja con la opción de foto del carrito.
+        if ($controller instanceof IndexController) {
+            $this->context->smarty->assign([
+                'msl_photo_fee' => Tools::convertPrice(self::PHOTO_SURCHARGE),
+                'msl_price_formatter' => $this->context->getCurrentLocale(),
+            ]);
+            return;
+        }
+
         if ($controller instanceof stripe_officialWebhookModuleFrontController) {
             RegalosStripeCallbacks::guardWebhook();
             return;

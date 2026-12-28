@@ -1,0 +1,9 @@
+# Solo para el entorno local. El servidor usa sus propios archivos -f.
+services:
+  prestashop:
+    volumes:
+      - type: bind
+        source: ./themes/mysweetlove
+        target: /var/www/html/themes/mysweetlove
+        bind:
+          create_host_path: false

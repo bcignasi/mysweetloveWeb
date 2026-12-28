@@ -1,0 +1,399 @@
+/* My Sweet Love 5.0 */
+#envio4, #e4, .beneficios4, .e4-ticket {
+  --cereza:#be1832; --texto:#2d211f; --borde:#eddad7; --rosa:#fff6f3;
+  color:var(--texto); font-size:16px; line-height:1.35; letter-spacing:normal;
+}
+#envio4 [hidden],#e4 [hidden],.e4-ticket [hidden],#index .e4-suma[hidden]{display:none!important}
+#envio4 {max-width:780px;margin:14px auto 0;background:var(--rosa);padding:11px 20px;border-radius:12px}
+#zona4,#confirmado4,#zona4 label,.e4-control,.beneficios4 div{display:flex;align-items:center;justify-content:center}
+#zona4,#confirmado4{gap:20px}
+#zona4 label,#e4-form label{margin:0;gap:9px;text-transform:none;font-weight:650;font-size:16px;letter-spacing:-.02em;color:var(--texto)}
+#envio4 svg,.beneficios4 svg,#e4 svg{color:var(--cereza);width:23px;height:23px;flex-shrink:0}
+#envio4 button,#e4 button,#ficha .e4-ticket button{cursor:pointer;letter-spacing:normal;text-transform:none;min-height:0;margin:0;border:0;line-height:1.25;font-family:inherit}
+#envio4 :focus-visible,#e4 :focus-visible,.e4-ticket :focus-visible{outline:2px solid #8e1430;outline-offset:2px}
+.e4-control{gap:0;min-width:0;background:#fff;border:1px solid #dfcbc8;border-radius:8px;overflow:hidden}
+.e4-control:focus-within{outline:2px solid var(--cereza);outline-offset:2px}
+#envio4 .e4-control input,#e4 .e4-control input{width:148px;min-width:0;flex:1;margin:0;padding:0 12px;color:#221c18;font-size:16px;height:42px;border:none;outline:0;background:white;box-shadow:none}
+#envio4 input::placeholder,#e4 input::placeholder{font-size:14px;opacity:1;color:#746764;letter-spacing:normal}
+#envio4 .e4-control button,#e4 .e4-control button,#e4 #e4-save{height:42px;padding:0 17px;font-size:14px;white-space:nowrap;font-weight:650;background:var(--cereza);color:white}
+#envio4 .e4-control button:focus-visible,#e4 .e4-control button:focus-visible{outline:2px solid white;outline-offset:-4px}
+#envio4 .e4-control button:hover,#e4 .e4-control button:hover,#e4 #e4-save:hover{background:#9e1028}
+#respuesta4,#e4-error{color:#a5162c;font-size:14px;text-align:center;margin:8px 0 0}
+#respuesta4:empty,#e4-error:empty {display:none}
+#confirmado4{gap:12px}
+#confirmado4 div{text-align:left}
+#confirmado4 strong,#confirmado4 small,.e4-info strong,.e4-info small{display:block}
+#confirmado4 small,.e4-info small{font-size:14px;color:#665653;margin-top:3px}
+#envio4 .e4-edit,#ficha .e4-ticket .e4-edit{color:var(--cereza);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px 3px;min-height:42px;background:transparent}
+#confirmado4 .e4-edit{margin-left:16px}
+#index .e4-suma{display:block;margin:0 0 10px;color:#8b2836;font-size:14px;font-weight:550;line-height:1.3}
+#index .beneficios4 {display:grid;grid-template-columns:repeat(4,1fr);margin:0 auto;width:min(100%,1232px);padding:24px 0;border-block:1px solid var(--borde)}
+.beneficios4 div{gap:11px;font-size:clamp(14px,1.14vw,17px);font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.beneficios4 div+div{border-left:1px solid var(--borde)}
+.beneficios4 svg{width:29px;height:29px;stroke-width:1.45}
+.e4-ticket{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px;border-block:1px solid var(--borde);padding:10px 0;font-size:14px}
+.e4-total{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;margin-top:8px;font-size:16px;font-weight:600}
+.e4-total strong{color:var(--cereza)}
+body:has(#e4[open]){overflow:hidden}
+#e4{position:fixed;inset:0;margin:auto;padding:24px;width:min(424px,calc(100% - 24px));height:fit-content;max-height:92vh;max-height:92dvh;background:#fff;border:none;border-radius:20px;box-shadow:0 16px 70px #34141522;overflow-y:auto;overscroll-behavior:contain}
+#e4:not([open]){display:none}
+#e4[open]{opacity:1;animation:none;transition:none}
+#contenido-ficha .msl-resumen .msl-enlace{display:block;width:fit-content;margin:6px 0 0;padding:4px 0}
+#contenido-ficha .msl-resumen strong{display:block}
+#contenido-ficha .msl-resumen>div{min-width:0}
+#zona4 label span{text-wrap:balance}
+#index .beneficios4{margin-top:12px}
+#e4 .e4-month strong,.e4-ticket strong,#fecha4,#e4-when{font-weight:650}
+#e4 .e4-control button{font-weight:600}
+#e4::backdrop{background:#28151769}
+#ficha[open] ~ #e4::backdrop{background:#2815174d}
+#e4 h2{margin:0 32px 18px 0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.035em;text-transform:none}
+#e4 .e4-close{position:absolute;top:10px;right:9px;height:44px;width:44px;background:transparent;color:var(--texto);font:26px/1 Arial}
+#e4-form{margin:0}
+#e4-form label{display:block;font-size:14px;margin-bottom:7px}
+#e4-form svg{margin-left:10px;width:20px}
+#e4 #e4-cp{padding-left:6px}
+#e4-first{font-size:14px;margin:12px 0;color:#624a45}
+.e4-month,.e4-choice{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.e4-month{border-top:1px solid var(--borde);padding:8px 0 2px}
+#e4 .e4-month button{width:40px;height:40px;color:var(--texto);font:25px/1 Arial}
+.e4-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;text-align:center}
+.e4-days span{font-size:13px;font-weight:600;color:#756561;padding:5px 0}
+#e4 .e4-dia,#e4 .e4-month button{background:transparent;border-radius:50%;padding:0}
+#e4 .e4-dia{width:min(100%,42px);height:auto;aspect-ratio:1;justify-self:center;color:#342321;font-size:15px}
+#e4 button:disabled{opacity:.36;cursor:default}
+#e4 .e4-dia:enabled:hover,#e4 .e4-month button:enabled:hover{background:#ffedef}
+#e4 .e4-dia[aria-pressed=true],#e4 .e4-dia[aria-pressed=true]:hover{background:var(--cereza);color:white;font-weight:700}
+.e4-choice{font-size:14px;background:var(--rosa);border-radius:8px;padding:12px;margin:12px 0}
+.e4-choice span{white-space:nowrap}
+#e4 #e4-save{width:100%;height:46px;font-size:16px;border-radius:8px}
+#e4 .e4-hint{margin:12px 0 0;text-align:center;font-size:13px;color:#695a56}
+@media(max-width:900px){
+ #index .beneficios4{grid-template-columns:repeat(2,1fr);row-gap:24px}
+ .beneficios4 div:nth-child(3){border:0}
+}
+@media(max-width:700px){
+ #envio4{padding:7px 12px;margin:0;border-radius:0;background:#fffaf6}
+ #zona4{gap:10px}
+ #zona4 label{font-size:14px;gap:6px;max-width:138px;text-align:left;line-height:1.2}
+ #zona4 label svg{width:21px}
+ #envio4 .e4-control input{width:116px;padding:0 7px}
+ #envio4 .e4-control input::placeholder{font-size:13px}
+ #envio4 .e4-control button{padding:0 11px;font-size:14px}
+ #confirmado4{gap:8px;font-size:14px}
+ #confirmado4 small{font-size:12px}
+ #confirmado4 .e4-edit{margin-left:0}
+ #index .e4-suma{font-size:13px}
+ #index .beneficios4{padding:19px 0;row-gap:18px;width:calc(100% - 26px)}
+ .beneficios4 div{font-size:14px;flex-direction:column;gap:5px;text-align:center}
+ .beneficios4 svg{width:25px;height:25px}
+}
+@media(max-width:379px){
+ #zona4 label svg,#confirmado4 svg{display:none}
+ #envio4 .e4-control button{padding-inline:7px;font-size:13px}
+ #zona4 label{max-width:95px;font-size:13px}
+ .beneficios4 div{font-size:13px}
+}
+@media(max-width:450px),(max-height:720px){
+ #e4{padding:18px 16px} #e4 h2{font-size:21px;margin-bottom:13px}
+ #e4 .e4-choice{padding:9px;font-size:13px}
+}
+
+/* Preguntas frecuentes de la tienda 5.0 */
+#index .msl-preguntas {
+  color: #231b15;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(36px,4.2vw,64px) 24px;
+  scroll-margin-top: calc(var(--header-height,100px) + 10px);
+}
+#index .msl-preguntas h2 {
+  margin: 0 0 28px;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -.5px;
+  text-transform: none;
+  color: inherit;
+  text-align: center;
+}
+#index .msl-preguntas {
+  max-width: 900px;
+  padding-top: 12px;
+}
+#index .msl-dudas {border-top: 1px solid #e8dfda}
+#index .msl-dudas details {margin: 0; border: 0; border-bottom: 1px solid #e8dfda; padding: 0}
+#index .msl-dudas summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  min-height: 56px;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.2px;
+  text-transform: none;
+  cursor: pointer;
+  list-style: none;
+}
+#index .msl-dudas summary::-webkit-details-marker {display: none}
+#index .msl-dudas summary::before {content: none}
+#index .msl-dudas summary::after {
+  content: "";
+  position: static;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0 4px;
+  background: linear-gradient(#be1832,#be1832) center/100% 1.7px no-repeat,
+              linear-gradient(#be1832,#be1832) center/1.7px 100% no-repeat;
+  transform: none;
+  border: none;
+}
+#index .msl-dudas details[open] summary::after {background-size: 100% 1.7px,0 0}
+#index .msl-dudas details[open] summary {color: #af1930}
+#index .msl-dudas details[open] {padding-bottom: 18px}
+#index .msl-dudas p {
+  margin: -4px 32px 0 0;
+  color: #564d49;
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 76ch;
+}
+#index .msl-dudas :is(a,button) {
+  font: inherit;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  margin: 3px 0 -7px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #b91732;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#index .msl-dudas .msl-respuesta-fecha:not([hidden]) {margin-top: 7px; color: #281e1a; font-weight: 600}
+#index .msl-dudas :focus-visible {outline: 2px solid #b91732;outline-offset: 3px}
+@media (hover:hover) { #index .msl-dudas summary:hover {color:#b91732} }
+@media (max-width: 740px) {
+  #index .msl-preguntas {padding: 32px var(--borde-movil,16px)}
+  #index .msl-preguntas h2 {font-size:clamp(22px,6.1vw,26px);margin-bottom:20px}
+  #index .msl-preguntas {padding-top:8px;padding-bottom:38px}
+  #index .msl-dudas summary {font-size:16px;padding:15px 0}
+  #index .msl-dudas p {margin:0 8px 0 0;font-size:15px}
+  #index .msl-dudas summary::after {width:16px;height:16px}
+}
+
+/* Una acción principal, acompañada por la guía de compra. */
+#index .mbd-hp__hero .mbd-hp__cta {
+  align-items: center;
+  gap: clamp(20px, 2vw, 32px);
+}
+#index .mbd-hp__hero .mbd-hp__cta > a {
+  padding-inline: clamp(20px, 2.4vw, 36px);
+  white-space: nowrap;
+}
+#index .msl-guia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #30221e;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#index .msl-guia:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#index .mbd-hp__cta > :focus-visible {
+  outline: 2px solid #76122b;
+  outline-offset: 4px;
+}
+#como-comprar .msl-aviso {
+  margin: 0 0 16px;
+  color: #685956;
+  font-size: 14px;
+}
+
+/* La consulta sigue disponible sin competir con el acceso a las cajas. */
+#envio4 .e4-control {
+  border: 0;
+  overflow: visible;
+  background: transparent;
+}
+#envio4 .e4-control input {
+  height: 44px;
+  border: 1px solid #d6c3be;
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: white;
+}
+#envio4 .e4-control button {
+  height: 44px;
+  background: white;
+  border: 1px solid var(--cereza);
+  border-radius: 0 8px 8px 0;
+  color: #a2132c;
+  font-weight: 600;
+}
+#envio4 .e4-control button:hover { background: #ffedef; }
+#envio4 .e4-control button:focus-visible { outline-color: #76122b; }
+
+/* La sugerencia aparece en el mismo bloque que los retratos. */
+#index .msl-sugerencia:not([hidden]) {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  margin: 32px auto 0;
+  padding: 16px 32px 16px 20px;
+  max-width: 900px;
+  border-radius: 12px;
+  background: #fff5f1;
+  text-align: left;
+  scroll-margin-bottom: 20px;
+}
+.msl-vista { mix-blend-mode: multiply; }
+#index .msl-propuesta p { margin: 0; font-size: 15px; line-height: 1.4; }
+#index .msl-propuesta .msl-para { color: #aa142e; font-weight: 650; }
+#index .msl-propuesta h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  margin: 4px 0 8px;
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  color: inherit;
+  text-transform: none;
+}
+#index .msl-importe { font-size: 17px; font-weight: 600; white-space: nowrap; }
+#index .msl-motivo { color: #584741; text-wrap: pretty; }
+.msl-acciones { display: grid; text-align: center; }
+#index .msl-avanzar, #index .msl-alternativas {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  padding: 8px 20px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: white;
+  background: #c9232d;
+  border-radius: 6px;
+}
+#index .msl-avanzar:hover { background: #a51425; }
+#index .msl-avanzar:focus-visible { outline: 2px solid #76122b; outline-offset: 3px; }
+#index .msl-alternativas {
+  padding-inline: 0;
+  background: transparent;
+  color: #382520;
+  font-size: 14px;
+  font-weight: 550;
+}
+#index .msl-alternativas:hover { text-decoration: underline; text-underline-offset: 3px; }
+#index #opiniones { padding-bottom: 24px; }
+#index .msl-retomar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 0 auto clamp(40px, 5vw, 72px);
+  padding: 0 16px;
+  text-align: center;
+}
+#index .msl-retomar p {
+  margin: 0;
+  color: #231b15;
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+@container (max-width: 780px) {
+  #index .msl-sugerencia:not([hidden]) {
+    grid-template-columns: 108px minmax(0,1fr);
+    gap: 16px;
+    max-width: 540px;
+    margin-top: 24px;
+    padding: 20px;
+  }
+  .msl-acciones { grid-column: 1 / -1; display: flex; justify-content: center; gap: 20px; }
+}
+@container (max-width: 440px) {
+  #index .msl-sugerencia:not([hidden]) {
+    grid-template-columns: 30% minmax(0,1fr);
+    gap: 12px;
+    padding: 16px 16px 4px;
+  }
+  .msl-propuesta { display: contents; }
+  .msl-vista { grid-row: 1 / 3; }
+  #index .msl-propuesta .msl-para { align-self: end; font-size: 14px; }
+  #index .msl-propuesta h3 { margin: -8px 0 0; align-self: start; font-size: 19px; }
+  #index .msl-importe { flex-basis: 100%; margin-top: 4px; font-size: 16px; }
+  #index .msl-motivo { grid-column: 1 / -1; text-align: center; }
+  .msl-acciones { display: grid; gap: 0; }
+}
+@media (max-width: 540px) {
+  #index .msl-retomar { flex-direction: column; gap: 12px; }
+}
+@media (max-width: 749px) {
+  #index .msl-guia { font-size: clamp(13px, 3.6vw, 15px); gap: 6px; }
+}
+@media (max-width: 359px) {
+  #index .mbd-hp__hero .mbd-hp__cta { gap: 14px; }
+  #index .mbd-hp__hero .mbd-hp__cta > a { padding-inline: 14px; }
+}
+
+#envio4,#e4,.beneficios4,.msl-feedback {font-family:MslCopy,sans-serif}
+#envio4 button,#e4 button,.msl-front button,.msl-feedback button {padding:0;background:none;border:0}
+#envio4 .e4-control button {padding-inline:14px;border:1px solid var(--cereza);border-radius:0 8px 8px 0}
+#e4 button {cursor:pointer}
+#e4 #e4-save {background:var(--cereza);color:white}
+#index .msl-hero .mbd-hp__cta {display:flex;margin-top:24px}
+#index .msl-hero .mbd-hp__cta a {display:flex;align-items:center;background:#c9232d;color:white;min-height:48px;border-radius:6px;font-size:15px;font-weight:bold;text-decoration:none}
+#top-ventas {max-width:none;padding:28px 0}
+#top-ventas .msl-box {aspect-ratio:1.25}
+#top-ventas .msl-product {max-width:none}
+.msl-destino{padding-top:42px}
+.msl-feedback {display:flow-root}
+.msl-retomar a,.msl-sugerencia a{text-decoration:none}
+#index .msl-preguntas h2{font-family:MslDisplay,sans-serif}
+.msl-dudas summary::-webkit-details-marker{display:none}
+.msl-dudas summary:before {display:none!important}
+.msl-home [hidden],#envio4 [hidden],#e4 [hidden] {display:none!important}
+@media(min-width:750px){#top-ventas .msl-products{padding-inline:24px}}
+@media(max-width:749px){
+ #top-ventas{padding:10px var(--gutter) 0}
+ #top-ventas .msl-box{aspect-ratio:1.32}
+ #top-ventas .msl-box::before{width:71%}
+ .msl-hero {padding-bottom:10px}
+ #index .msl-hero .mbd-hp__cta {margin-top:13px}
+ #index .msl-hero .mbd-hp__cta a{min-height:44px;font-size:14px}
+ .msl-hero .msl-intro{max-width:20em}
+ #envio4 .e4-control button{padding-inline:9px}
+}
+@media(max-width:379px){#envio4 .e4-control button{padding:0 5px} #envio4 .e4-control input{width:100px}}
+
+@media(min-width:750px){#destino{padding-bottom:48px}}
+@media(max-width:749px){#destino{padding:30px var(--gutter) 43px}#top-ventas{padding-top:0}}

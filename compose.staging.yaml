@@ -1,0 +1,21 @@
+name: regalos-staging
+
+services:
+  prestashop:
+    restart: unless-stopped
+    environment:
+      PS_DOMAIN: ${STAGING_DOMAIN:?Configura STAGING_DOMAIN en .env.staging}
+
+  db:
+    restart: unless-stopped
+
+  mailpit:
+    restart: unless-stopped
+
+volumes:
+  ps_html:
+    name: regalos-staging_ps_html
+  db_data:
+    name: regalos-staging_db_data
+  mailpit_data:
+    name: regalos-staging_mailpit_data

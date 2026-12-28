@@ -1,0 +1,42 @@
+@font-face {
+  font-family: "DM Sans MSL";
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --msl-red: #c9232d;
+  --msl-ink: #231b15;
+  --msl-font: "DM Sans MSL", system-ui, sans-serif;
+}
+
+.msl-catalog {font-family:var(--msl-font)}
+#index #wrapper, #index #content {padding-top:0; margin-top:0}
+.msl-catalog {scroll-margin-top:155px}
+.msl-catalog > section {margin:0; padding:0}
+.msl-catalog .module-products {padding-block:clamp(1rem,2.4vw,2rem); margin-block:0}
+.msl-catalog .module-products .section-title {margin:0 0 1rem; text-align:left}
+.msl-catalog .products {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.75rem,2vw,2rem); margin:0}
+.msl-catalog .product-miniature {max-width:none; width:100%; min-width:0; padding:0}
+.msl-catalog .msl-photo {display:grid; place-items:center; aspect-ratio:1.25; background:#fff3ee; border-radius:12px}
+.msl-photo::before {content:""; display:block; height:91%; aspect-ratio:1; mix-blend-mode:multiply;
+  background:url("../img/cajas.webp") var(--box-align,left) center / 300% 100% no-repeat}
+.msl-catalog .msl-photo--chocolates {--box-align:center; background:#fff1f3}
+.msl-catalog .msl-photo--mixta {--box-align:right}
+.msl-catalog .product-miniature__title {font-size:clamp(1rem,1.5vw,1.25rem); color:var(--msl-ink); font-weight:700; letter-spacing:-.03em}
+.msl-catalog .btn-outline-primary {color:var(--msl-ink); border-color:currentColor; border-radius:8px}
+.msl-catalog .btn-outline-primary:is(:hover,:focus) {background:var(--msl-red); border-color:var(--msl-red); color:white}
+@media (max-width:767.98px) {
+  .msl-catalog .products {display:flex; flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x mandatory; padding:3px 1px 12px}
+  .msl-catalog .product-miniature {flex:0 0 calc((100% - .75rem)/2); scroll-snap-align:start}
+  .msl-catalog .msl-photo {aspect-ratio:1.1}
+  .msl-catalog .product-miniature__details {font-size:.875rem; padding-inline:4px}
+}
+.msl-catalog .module-products h2 {font:750 1.6rem/1.2 var(--msl-font); color:var(--msl-ink); letter-spacing:-.03em}
+.msl-catalog .product-miniature {font-family:var(--msl-font)}
+@media(max-width:767.98px) {
+  .msl-catalog {scroll-margin-top:96px}
+  .msl-catalog .module-products h2 {font-size:1.25rem}
+}
