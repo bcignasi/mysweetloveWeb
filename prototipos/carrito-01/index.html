@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrito de compras · My Sweet Love</title>
+<style>
+@font-face{font-family:DM;src:url("dm-sans.woff2");font-weight:400}
+@font-face{font-family:DM;src:url("dm-sans-500.woff2");font-weight:500}
+*{box-sizing:border-box}
+:root{--ink:#282626;--muted:#6d665f;--rule:#d6cfc6;--paper:#fcfbf9;--brand:#c41134;--unit:clamp(16px,1.08vw,20px);--small:clamp(14px,.81vw,15px);--med:clamp(16px,.96vw,18px);--bar:clamp(42px,2.7vw,50px);--row:clamp(94px,7vw,130px)}
+html{scroll-padding-top:calc(var(--row) + var(--bar) + 22px)}
+body{margin:0;background:var(--paper);font:400 var(--unit)/1.35 DM,Arial,sans-serif;color:var(--ink)}
+button,a,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}button{padding:0;border:0;background:transparent}a{text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid var(--brand);outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;width:1.45em;height:1.45em;vertical-align:middle}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:var(--unit);font-weight:500}h2,h3,.bold,label strong{font-weight:bold;font-family:DM,Arial,sans-serif}
+header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid #d5d4d2}
+.strip,.head,.flex,.cost,.listTitle,.qty,.tools,nav,.postcode{display:flex;align-items:center}
+.strip,.head{padding-inline:clamp(28px,2.75vw,54px);font-size:var(--med)}
+.strip{background:#ff0000;color:white;min-height:var(--bar);gap:9px;font-weight:500}
+.strip svg{width:20px;height:20px;stroke-width:1.6}
+.head{height:var(--row);justify-content:space-between;position:relative}
+.brand img{width:clamp(186px,15.2vw,278px);display:block}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(28px,2.5vw,47px);white-space:nowrap}
+nav button,.tool{min-height:44px}
+nav button:hover,.tool:hover,.link:hover,.remove:hover{color:var(--brand)}
+.tool{position:relative;display:grid;place-items:center;min-width:42px}
+.tools{gap:clamp(5px,.75vw,14px)}
+.tool svg{width:27px;height:27px}
+.badge{position:absolute;top:5px;right:-5px;color:#fff;background:#a98b4e;min-width:21px;padding:1px 5px;border-radius:20px;font-size:13px;font-weight:500}
+.narrow{display:none}
+main{width:min(81.3%,1514px);margin:clamp(44px,3.35vw,62px) auto 80px;display:grid;grid-template-columns:1.73fr 1fr;gap:4.15%;align-items:start}
+section,form,.line>*,.fields>*{min-width:0}
+.listTitle,.cost,.qty{justify-content:space-between}
+.listTitle{gap:12px;padding-bottom:19px;border-bottom:1px solid var(--rule)}
+.outline,.primary{display:inline-flex;justify-content:center;align-items:center;text-transform:uppercase;letter-spacing:.11em;border-radius:50px;min-height:clamp(48px,3.15vw,59px);padding:10px 27px;font-size:clamp(13px,.87vw,16px);font-weight:500}
+.outline{border:1px solid #242424}
+.outline:hover{color:#fff;background:#242424}
+.line{display:grid;grid-template-columns:12.3% 46% 1fr auto;column-gap:4%;padding:19px 0 30px;border-bottom:1px solid var(--rule)}
+.image{aspect-ratio:1;background:white url("cajas.webp") left center /300% 100% no-repeat;width:100%;align-self:start}
+.i1{background-position:center}.i2{background-position:right}
+.productName{font-size:var(--unit);max-width:18em;line-height:1.36;display:block;text-align:left}
+.link:hover,.remove:hover{text-decoration:underline;text-underline-offset:3px}
+.cardInfo{margin-top:12px;gap:13px;text-align:left;display:flex;align-items:center;font-size:clamp(14px,.86vw,16px);font-weight:500}
+.cardInfo small{display:block;color:var(--muted);font-size:.9em;font-weight:400;margin-bottom:3px}
+.paper{position:relative;display:grid;place-items:center;width:clamp(48px,3.5vw,66px);aspect-ratio:1.52;background:#ffdedc;color:var(--brand);overflow:hidden;flex-shrink:0}
+.paper img{width:91%}
+.amount,.modify{padding-top:2.2vw;font-size:clamp(14px,.84vw,16px)}
+.amount{white-space:nowrap;padding-top:calc(2.2vw + 5px)}
+.qty{border:1px solid var(--rule);border-radius:100px;height:36px;width:100px}
+.qty button{font-size:21px;width:34px;height:36px;line-height:1}
+.qty button:hover{color:var(--brand)}
+.qty button:disabled{opacity:.42;cursor:default}
+.remove{margin-top:10px;font-size:var(--small);letter-spacing:.03em;text-transform:uppercase;min-height:24px}
+#removed,.empty{padding:20px 0;font-size:var(--med)}
+#removed button{color:var(--brand);text-decoration:underline;margin-left:12px}
+.totals{padding:clamp(30px,2.36vw,44px) 0 clamp(32px,2.3vw,43px);margin-bottom:clamp(27px,2vw,37px);border-bottom:1px solid var(--rule);color:#403b35;font-size:var(--med)}
+.cost{gap:10px}.cost+.cost{margin-top:21px}.pending{border-radius:6px;padding:5px 8px;background:#f2ede6;font-size:var(--small);color:var(--muted)}
+.panel{padding:clamp(16px,1.08vw,20px);background:white;border:1px solid #dcdcdc;border-radius:15px;margin-bottom:20px}
+h2{font-size:clamp(16px,.91vw,17px);line-height:1.24}
+.postcode{gap:13px;margin:12px 0 2px;color:#666b71;font-size:var(--small)}
+input,select,textarea{width:100%;display:block;background:white;border:1px solid #bebdbb;border-radius:11px;padding:0 clamp(11px,.86vw,16px);min-height:clamp(49px,3.25vw,60px);min-width:0}
+input::placeholder,textarea::placeholder{color:#797979;opacity:1}
+#cp{width:140px;min-height:45px;text-align:center;border-color:#dbe0e6;font-size:20px;letter-spacing:.08em;font-weight:500;color:var(--ink)}
+#cp::placeholder{color:#b4bac2}
+#choices{margin-top:22px;border-top:1px solid #eee;padding-top:5px}
+select{font-size:16px;padding-right:6px}
+#cpError,.fieldError{font-size:14px;color:#ab1130;margin-top:8px}
+[aria-invalid=true]{border-color:#b51334}
+.address{color:#403833;padding-top:clamp(27px,1.95vw,36px)}
+.address h2{margin-bottom:24px}
+h3{font-size:clamp(17px,1.03vw,19px);color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.field{display:block;font-size:clamp(15px,.91vw,17px);font-weight:700;color:#645f59;margin:clamp(17px,1.14vw,21px) 0 12px}
+.field span{font-weight:400;color:#928c87}
+input[readonly]{background:#f6f3ef;color:#645f59}
+.discreet,.hint,.demo{font-size:var(--small);color:var(--muted)}
+.discreet{margin:24px 0 40px}
+.hint{background:#fff8df;border:1px solid #ffda7e;border-radius:10px;padding:12px 14px;font-size:clamp(15px,.91vw,17px)}
+.message{border:1px solid #e6d6c9;border-radius:20px;padding:clamp(20px,1.46vw,27px);background:#f9f3ed;color:#3d332b;margin:0 0 25px}
+.message h2{font-size:clamp(23px,1.36vw,26px);margin-bottom:30px}
+textarea{resize:vertical;min-height:140px;border-radius:13px;border-color:#dfc4af;line-height:1.4;padding:16px}
+.count{display:block;text-align:right;font-size:var(--small);margin:8px 0 35px;color:#887a70}
+.info{background:#f4f8ef;color:#405942;padding:13px 15px;border-radius:12px;font-size:var(--med);margin-bottom:34px}
+.primary{background:var(--brand);color:white;width:100%;gap:10px}
+.primary svg{width:19px}.primary:hover{background:#a50e2c}.primary:disabled{background:#dfdfdf;color:white;cursor:not-allowed}
+.demo{text-align:center;margin-top:14px}.final{margin:20px 0}
+dialog{background:var(--paper);border:0;border-radius:16px;padding:32px;width:min(92%,620px);max-height:88dvh;color:inherit;font-size:17px}
+dialog::backdrop{background:#21181466}
+dialog h2{font-size:24px;padding-right:30px;margin-bottom:22px}
+dialog .close{position:absolute;right:13px;top:12px;width:44px;height:44px;font-size:27px}
+dialog p{margin:14px 0}dialog input{margin-bottom:16px}.option{display:flex;align-items:center;width:100%;gap:16px;text-align:left;padding:13px 0;border-top:1px solid var(--rule)}
+.option .image{width:72px;flex-shrink:0}.option small{display:block;margin-top:4px}.option>span:last-child{margin-left:auto;color:var(--brand);white-space:nowrap}
+dialog .image.hero{max-width:240px;margin:0 auto}
+dialog .primary{margin-top:18px}dialog .outline{width:100%;margin-top:10px}
+@media(min-width:1500px){main{position:relative;left:3px}}
+@media(max-width:1499px){main{width:90%;gap:4%;grid-template-columns:minmax(0,1.65fr) minmax(425px,1fr)}.line{column-gap:3%;grid-template-columns:15% 42% 1fr auto}}
+@media(max-width:1150px){main{width:94%;grid-template-columns:1.32fr minmax(398px,1fr);gap:3%}.line{grid-template-columns:20% 1fr auto}.amount{grid-column:3;grid-row:1;padding:0;text-align:right}.modify{grid-column:3;grid-row:1;padding-top:33px}.outline{padding-inline:16px}.head{padding-inline:3%}.tools{gap:0}nav{gap:20px}.fields .field{font-size:14px}}
+@media(max-width:929px){main{width:min(92%,650px);grid-template-columns:100%;gap:0;margin-top:29px}nav{display:none}.narrow{display:grid}.head{display:grid;grid-template-columns:40px 40px 1fr 40px 40px;padding:0 10px}.tools{display:contents}.tool{min-width:36px}.search{grid-column:2;grid-row:1}.brand{grid-column:3;justify-self:center;grid-row:1}.brand img{width:min(44vw,207px)}.strip{justify-content:center;padding:0 10px;font-size:14px}.badge{right:-2px}:root{--bar:34px;--row:77px}.totals{padding:24px 0;margin-bottom:23px}.cost+.cost{margin-top:14px}.discreet{margin-bottom:25px}input,textarea{font-size:16px}.count{margin-bottom:15px}.message h2{margin-bottom:18px}.tool svg{width:24px;height:24px}.cardInfo{margin-top:8px;gap:8px}.info{margin-bottom:22px}.field{margin-bottom:8px}.hint{padding:10px}.qty button{height:40px}.qty{height:40px}.address{padding-top:22px}.address h2{margin-bottom:16px}}
+@media(max-width:560px){:root{--row:66px;--bar:31px}.strip{font-size:12px}.listTitle .outline{min-height:38px;letter-spacing:.045em;font-size:11px;padding-inline:12px}.listTitle{gap:6px;padding-bottom:14px}.line{grid-template-columns:24% 1fr auto;gap:12px;padding:16px 0}.line .image{grid-row:1/3}.productName{font-size:16px}.cardInfo small{display:none}.paper{width:37px}.cardInfo{font-size:13px}.modify{grid-column:2/4;grid-row:2;display:flex;align-items:center;gap:20px;padding:0}.remove{margin:0;font-size:13px}.amount{font-size:14px}.fields{grid-template-columns:1fr}.postcode{justify-content:space-between}.postcode input#cp{width:112px}.demo{font-size:13px}.option{gap:8px;font-size:15px}.option .image{width:54px}dialog{padding:23px 17px}.badge{font-size:11px;min-width:17px}.head{padding:0 5px;grid-template-columns:35px 35px 1fr 35px 35px}.totals .cost{font-size:16px}.pending{font-size:13px}.panel{margin-bottom:15px}main{margin-bottom:40px}}
+@media(max-width:370px){.listTitle h1{font-size:14px}.listTitle .outline{font-size:10px;padding-inline:7px}.line{gap:8px}.strip{font-size:11px}.cardInfo{font-size:12px}.paper{width:29px}.productName{font-size:14px}.field{font-size:14px}.option .image{width:40px}}
+</style></head>
+<body>
+<header>
+<div class="strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17H1V5h13v12H7m7 0h2m4 0h3v-6l-4-4h-5m1 5h7"/><circle cx="5" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>Elige el día de entrega y añade tu dedicatoria</div>
+<div class="head">
+<button class="tool narrow" aria-label="Menú" data-panel="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h15"/></svg></button>
+<button class="brand" data-panel="catalog"><img src="logo.png" alt="My Sweet Love · Ver cajas"></button>
+<nav aria-label="Principal"><button data-panel="top">Top ventas</button><button data-panel="catalog">Categorías <svg style="width:14px" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button><button data-panel="how">¿Cómo comprar?</button></nav>
+<div class="tools"><button class="tool" aria-label="Favoritos" data-panel="saved"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5C-2 6.5 6 0 12 6.5 18 0 26 6.5 20.5 12.5Z"/></svg></button>
+<button class="tool search" aria-label="Buscar" data-panel="search"><svg viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="8.6"/><path d="m17 17 5 5"/></svg></button>
+<a class="tool" href="#cart" aria-label="Carrito de compras"><svg viewBox="0 0 24 24"><path d="M5 7h14l2 15H3L5 7Zm3 2V6a4 4 0 0 1 8 0v3"/></svg><span class="badge" id="badge">1</span></a></div>
+</div></header>
+<main><section id="cart"><div class="listTitle"><h1>Carrito de compras &nbsp;(<span id="num">1</span>)</h1><button class="outline" data-panel="catalog">Continúa comprando</button></div>
+<div id="items"></div><div id="removed" role="status" hidden>Has quitado la caja.<button id="undo">Deshacer</button></div>
+</section>
+<form id="checkout" autocomplete="off">
+<div class="totals" aria-live="polite">
+<div class="cost"><span>Subtotal productos</span><span id="subtotal"></span></div>
+<div class="cost"><span>Envío</span><span class="pending" id="shipping">Pendiente de CP y franja</span></div>
+</div>
+<div class="panel"><h2>ELIGE DÍA Y FRANJA DE ENTREGA</h2>
+<div class="postcode"><label for="cp">Código postal de entrega</label><input id="cp" inputmode="numeric" maxlength="5" required pattern="[0-9]{5}" placeholder="08001" aria-describedby="cpError"></div>
+<p id="cpError" role="alert" hidden>Introduce un código postal español de cinco cifras.</p>
+<div id="choices" hidden><label class="field" for="day">Día de entrega *</label><select required id="day"><option value="">Elige un día</option></select>
+<label class="field" for="slot">Franja horaria *</label><select required id="slot" disabled><option value="">Elige una franja</option><option value="390">9:00 – 14:00 · 3,90 €</option><option value="690">15:00 – 20:00 · 6,90 €</option></select>
+<p class="demo">Disponibilidad y tarifas de ejemplo.</p></div></div>
+<div class="panel address"><h2>¿A quién se lo enviamos?</h2><h3>Indícanos los datos de entrega</h3>
+<label class="field" for="name">¿Quién lo recibe? *</label><input id="name" placeholder="Nombre y apellidos del destinatario" required maxlength="120">
+<label class="field" for="street">Dirección de entrega *</label><input id="street" placeholder="Calle, número, piso y puerta" required maxlength="150">
+<div class="fields">
+<div><label class="field" for="town">Población *</label><input id="town" required placeholder="Ej.: Barcelona" maxlength="100"></div>
+<div><label class="field" for="zip">Código postal *</label><input readonly id="zip" placeholder="Se copia de arriba"></div>
+<div><label class="field" for="to">Teléfono de quien lo recibe *</label><input id="to" type="tel" placeholder="Por si no abre ; )" required maxlength="22"></div>
+<div><label class="field" for="from">Tu teléfono *</label><input id="from" type="tel" placeholder="Para contactarte" required maxlength="22"></div></div>
+<label class="field" for="note">Aviso para la entrega <span>(opcional)</span></label><input id="note" placeholder="Ej.: picar al timbre, llamar antes de subir…" maxlength="200">
+<p class="discreet">✓ El paquete se entrega sin precios.</p>
+<div class="hint" id="hint" role="status">Completa los datos de entrega para poder pagar.</div></div>
+<div id="messages"></div>
+<p class="info" id="info">Tu caja ya lleva la tarjeta My Sweet Love. Tu dedicatoria irá impresa en ella.</p>
+<div class="cost final" id="total" hidden><strong>Total</strong><strong id="sum"></strong></div>
+<button class="primary" type="submit" id="pay" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>Finalizar compra</button>
+<p class="demo">Prototipo · Usa datos ficticios. No se realizará ningún cobro.</p>
+</form></main>
+<dialog aria-labelledby="modalHead" id="popup"><button class="close" aria-label="Cerrar" id="close">×</button><h2 id="modalHead"></h2><div id="content"></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const products=[
+ ['Caja de golosinas','Corazones de azúcar, aros, fresas y nubes.',1990],
+ ['Caja de chocolates','Surtido de bombones de tres chocolates.',2490],
+ ['Caja mixta','Bombones, aros de melocotón y nubes.',2990]
+];
+let order=[{id:0,qty:1,msg:'',key:1}],next=2,removed=null;
+const saved=new Set(), euros=n=>(n/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+function render(){
+ const count=order.reduce((a,b)=>a+b.qty,0);
+ $('badge').textContent=$('num').textContent=count;
+ $('checkout').hidden=!count;
+ $('items').innerHTML=order.map(({id,qty,key})=>`
+ <article class="line" data-key="${key}">
+ <button class="image i${id}" data-act="view" aria-label="Ver ${products[id][0]}"></button>
+ <div><button class="link productName" data-act="view">${products[id][0]} con tarjeta personalizada</button>
+ <a class="cardInfo link" href="#message${key}"><span class="paper"><img alt="" src="logo.png"></span><span><small>Tarjeta de la caja</small>My Sweet Love</span></a></div>
+ <div class="amount">${euros(products[id][2]*qty)}</div>
+ <div class="modify"><div class="qty"><button data-act="sub" aria-label="Restar una unidad" ${qty===1?'disabled':''}>−</button><span>${qty}</span><button data-act="plus" aria-label="Sumar una unidad" ${qty===99?'disabled':''}>+</button></div><button class="remove" data-act="del">Quitar</button></div></article>`).join('')||'<p class="empty">Tu carrito está vacío.</p>';
+ $('messages').innerHTML=order.map(({key,id,qty},i)=>`
+ <div class="message"><h2><label for="message${key}">Tu mensaje${order.length>1?' · '+products[id][0]+' ('+(i+1)+')':''}</label></h2>
+ <textarea id="message${key}" required data-key="${key}" placeholder="Escribe aquí tu mensaje…" maxlength="250"></textarea><span class="count" id="chars${key}"></span></div>`).join('');
+ for(const line of order){$('message'+line.key).value=line.msg;$('chars'+line.key).textContent=line.msg.length+'/250'}
+ $('info').textContent=order.some(l=>l.qty>1)?'Las unidades de una misma línea llevan la misma dedicatoria. Para escribir otra, añade la caja por separado.':order.length>1?'Cada caja incluye su propia tarjeta con la dedicatoria que has escrito.':'Tu caja ya lleva la tarjeta My Sweet Love. Tu dedicatoria irá impresa en ella.';
+ update();
+}
+$('items').onclick=e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const key=Number(b.closest('article').dataset.key),idx=order.findIndex(l=>l.key===key),line=order[idx],act=b.dataset.act;
+ if(act==='view')return product(line.id);
+ if(act==='del'){removed={idx,line};order.splice(idx,1);$('removed').hidden=false}
+ else line.qty=Math.min(99,Math.max(1,line.qty+(act==='plus'?1:-1)));
+ render();
+ if(act==='del')$('undo').focus({preventScroll:true});else document.querySelector('[data-key="'+key+'"] [data-act="'+act+'"]').focus({preventScroll:true})
+};
+$('undo').onclick=()=>{if(!removed)return;order.splice(removed.idx,0,removed.line);removed=null;$('removed').hidden=true;render()};
+function dates(){
+ const now=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hourCycle:'h23',hour:'2-digit',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const d=new Date(Date.UTC(+now.year,+now.month-1,+now.day)),work=()=>d.getUTCDay()%6!==0&&!['12-25','01-01'].includes(d.toISOString().slice(5,10));
+ let prepared=work()&&+now.hour<17;
+ for(let i=1;i<=30;i++){
+ d.setUTCDate(d.getUTCDate()+1);if(!work())continue;
+ if(!prepared){prepared=true;continue}
+ $('day').add(new Option(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}),d.toISOString().slice(0,10)))
+ }
+}
+const validCP=()=>/^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/.test($('cp').value);
+const contact=['name','street','town','to','from'];
+function validField(f){return f.type==='tel'?/^\+?[0-9]{9,15}$/.test(f.value.replace(/[ ().-]/g,'')):!!f.value.trim()}
+function update(){
+ const subtotal=order.reduce((n,l)=>n+l.qty*products[l.id][2],0);
+ $('subtotal').textContent=euros(subtotal)+' EUR';
+ const ready=validCP()&&$('day').value&&$('slot').value;
+ const address=contact.every(k=>validField($(k)));
+ const messages=order.every(l=>l.msg.trim());
+ $('shipping').textContent=ready?euros(+$('slot').value):validCP()?'Pendiente de día y franja':'Pendiente de CP y franja';
+ $('shipping').classList.toggle('pending',!ready);
+ $('total').hidden=!ready;$('sum').textContent=euros(subtotal+Number($('slot').value));
+ $('hint').hidden=!!ready&&address&&messages;
+ $('hint').textContent=!address?'Completa los datos de entrega para poder pagar.':!ready?'Elige el día y la franja de entrega para continuar.':'Escribe tu dedicatoria para continuar.';
+ $('pay').disabled=!order.length||!ready||!address||!messages;
+}
+function fieldFeedback(f){
+ if(f.id==='cp'){$('cpError').hidden=validCP();f.setAttribute('aria-invalid',String(!validCP()));return}
+ if(!contact.includes(f.id))return;
+ let msg=$(f.id+'Error');if(!msg){msg=document.createElement('p');msg.id=f.id+'Error';msg.className='fieldError';f.after(msg);f.setAttribute('aria-describedby',msg.id)}
+ msg.textContent=f.type==='tel'?'Introduce un teléfono de 9 a 15 cifras.':'Completa este campo.';
+ msg.hidden=validField(f);f.setAttribute('aria-invalid',String(!msg.hidden));
+}
+$('checkout').addEventListener('focusout',e=>fieldFeedback(e.target));
+$('checkout').oninput=e=>{
+ const f=e.target;
+ if(f.id==='cp'){
+ $('zip').value=f.value;$('choices').hidden=!validCP();$('day').value='';$('slot').value='';$('slot').disabled=true;
+ if(f.value.length===5)fieldFeedback(f);else{$('cpError').hidden=true;f.removeAttribute('aria-invalid')}
+ }else if(f.id==='day'){$('slot').value='';$('slot').disabled=!f.value}
+ else if(f.tagName==='TEXTAREA'){const l=order.find(l=>l.key===Number(f.dataset.key));l.msg=f.value;$('chars'+l.key).textContent=f.value.length+'/250'}
+ else if(f.hasAttribute('aria-invalid'))fieldFeedback(f);
+ update();
+};
+
+function modal(title,body){
+ $('modalHead').textContent=title;$('content').innerHTML=body;
+ if(!$('popup').open)$('popup').showModal();$('popup').scrollTop=0;$('close').focus()
+}
+function product(id){
+ const [name,desc,price]=products[id];
+ modal(name,`<div class="image hero i${id}"></div><p>${desc}</p><p>Incluye tarjeta. Podrás escribir tu mensaje en el carrito.</p>
+ <button class="primary" data-add="${id}">Añadir al carrito · ${euros(price)}</button>
+ <button class="outline" data-save="${id}">${saved.has(id)?'Quitar de favoritos':'Guardar en favoritos'}</button>
+ <button class="link demo" data-panel="catalog">← Ver todas las cajas</button>`)
+}
+function panel(mode){
+ if(mode==='how')return modal('¿Cómo comprar?','<p>1. Elige tu caja y añádela al carrito.</p><p>2. Escribe el código postal y elige día y franja.</p><p>3. Añade los datos de quien recibe el regalo y escribe tu mensaje.</p><p>4. Revisa el total antes de finalizar.</p><button class="primary" data-panel="catalog">Ver cajas</button>');
+ if(mode==='menu')return modal('Menú','<button class="option" data-panel="top">Top ventas</button><button class="option" data-panel="catalog">Categorías</button><button class="option" data-panel="how">¿Cómo comprar?</button>');
+ const search=mode==='search';
+ modal(({saved:'Favoritos',search:'Buscar',top:'Top ventas',catalog:'Elige tu caja'})[mode],(search?'<input id="query" type="search" aria-label="Buscar una caja" placeholder="Golosinas, chocolates…">':'')+'<div id="options"></div>');
+ const list=(q='')=>{
+ $('options').innerHTML=products.map(([name,desc,price],id)=>{
+ if(mode==='saved'&&!saved.has(id)||mode==='top'&&id>1||!(name+' '+desc).toLowerCase().includes(q.trim().toLowerCase()))return '';
+ return `<button class="option" data-view="${id}"><span class="image i${id}"></span><span>${name}<small>${euros(price)}</small></span><span>Ver caja →</span></button>`
+ }).join('')||(mode==='saved'?'<p>Todavía no has guardado ninguna caja.</p><button class="outline" data-panel="catalog">Ver cajas</button>':'<p>No hay cajas que coincidan.</p>');
+ };list();if(search){$('query').focus();$('query').oninput=e=>list(e.target.value)}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.panel)panel(d.panel);
+ else if(d.view!==undefined)product(+d.view);
+ else if(d.save!==undefined){const id=+d.save;if(saved.has(id))saved.delete(id);else saved.add(id);product(id)}
+ else if(d.add!==undefined){order.push({id:+d.add,key:next++,qty:1,msg:''});render();$('popup').close();window.scrollTo(0,0)}
+ else if(b.id==='close'||b.hasAttribute('data-back'))$('popup').close()
+});
+$('popup').onclick=e=>{if(e.target===$('popup')){const rect=e.target.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)e.target.close()}};
+$('checkout').onsubmit=e=>{
+ e.preventDefault();if($('pay').disabled)return;
+ modal('Resumen de tu compra','<p id="summary"></p><div id="letters"></div><div class="cost"><strong>Total con envío</strong><strong id="finalPrice"></strong></div><p class="demo">Fin de la prueba. No se ha enviado el pedido ni se ha efectuado ningún pago.</p><button class="outline" data-back>Volver al carrito</button>');
+ $('summary').textContent=$('name').value+' · '+$('town').value+' · '+$('day').selectedOptions[0].text+' · '+$('slot').selectedOptions[0].text.split(' · ')[0];
+ for(const l of order){const p=document.createElement('p');p.style.overflowWrap='anywhere';p.textContent=l.qty+' × '+products[l.id][0]+' — «'+l.msg+'»';$('letters').append(p)}
+ $('finalPrice').textContent=$('sum').textContent
+};
+dates();render();
+</script></body></html>
